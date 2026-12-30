@@ -62,7 +62,7 @@ Phones get their own layout with a bar at the bottom. The browser picks it by it
 
 ## Try it
 
-The quickest way is the [live preview](https://a555ferrari.github.io/homelab-dashboard-showcase/). The switches and Funke work there too, there is just no server behind them.
+The quickest way is the [live preview](https://a555ferrari.github.io/homelab-dashboard-showcase/). The switches and Funke work there too, there is just no server behind them. The cards lead to the matching demo, or to the repo that describes the service.
 
 On your own computer you only need Python. The data is made up.
 

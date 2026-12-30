@@ -28,7 +28,7 @@ Ohne Zusatz liest es nur und stellt der KI eine Frage. Ohne KI schlägt diese ei
 | Was | Ergebnis |
 |---|---|
 | Oberfläche | 52 von 52 gut, in Chromium und WebKit |
-| Live-Vorschau | 30 von 30 gut, in Chromium und WebKit (`python3 tests/vorschau.py`) |
+| Live-Vorschau | 34 von 34 gut, in Chromium und WebKit (`python3 tests/vorschau.py`) |
 | Dieses Repo als Ganzes | Beide Programme zusammen gestartet, mit nachgebautem Proxmox und Tailscale: Zugriffsschutz, Messwerte, Schalten und die Grenze von zwei VMs gehen |
 | Meine eigene Fassung | Läuft auf meinem Server: VMs, Konsole, PC ein und aus, KI und iPhone sind dort echt geprüft |
 

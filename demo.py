@@ -11,6 +11,55 @@ K = json.loads((H / "server/config.beispiel.json").read_text())
 an = {"101": False, "102": False, "103": True}; pc = [jetzt() - 7500]
 
 
+# Aufgebaut wie das echte Briefing und die echten Meldungen, der Inhalt ist erfunden
+BRIEF = """Guten Morgen, Sir.
+{tag}
+
+Wetter
+Bern: am Morgen meist klar, 4 bis 9 °C, später leichter Regen, Wind bis 10 km/h
+
+Heute
+• {ab}-{bis} Training [Privat]
+• 19:30-21:00 Pizza bei Luca [Privat]
+• 23:00-23:30 Müll rausstellen [Privat]
+
+Morgen
+• ganztags Ferientag [Privat]
+• 08:00-09:00 Zahnarzt [Privat]
+• 14:00-16:00 Lernen für die Matheprüfung [Schule]
+
+Mails (6 ungelesen, letzte 2 Tage)
+• Bibliothek: Zwei Bücher sind nächste Woche fällig
+• Velowerkstatt: Dein Velo ist fertig und kann abgeholt werden
+• GitHub: Neuer Kommentar in homelab-dashboard-showcase
+• Mia: Fotos vom Wochenende
+• Online-Shop: Dein Paket kommt morgen zwischen 9 und 12 Uhr
+… und 1 weitere
+
+News Schweiz
+• Neuer Nachtzug ab Zürich: Der Vorverkauf startet im Frühling
+• Viel Schnee in den Alpen: Erste Pässe sind schon zu
+• Mehr Lehrstellen in der Informatik als im letzten Jahr
+
+News IT & Security
+• Kritische Lücke in einem verbreiteten Router, ein Update ist da
+• Neues Sprachmodell läuft auf Grafikkarten mit 16 GB
+• Phishing-Welle mit falschen Paketmeldungen
+• Neue Version von Proxmox bringt schnellere Backups
+
+System
+Alles in Ordnung. Backup um 03:45 gelaufen, 24 GB Platz frei."""
+MELD = [(1500, "JARVIS", "Der Gaming-PC läuft seit 2 Stunden. Soll er aus, Sir?", ""),
+        (4300, "Hermes ist fertig", "Die Zusammenfassung zu VLANs liegt im Vault.", "https://github.com/A555Ferrari/homelab/blob/main/docs/wissensbasis.md"),
+        (7600, "Gaming-PC", "Der PC ist wach. Das grosse Modell ist bereit.", ""),
+        (11900, "JARVIS", "Morgen um 08:00 steht Zahnarzt an. Soll ich dich um 07:00 wecken, Sir?", ""),
+        (19400, "Internet", "Die Verbindung war 4 Minuten weg. Jetzt läuft alles wieder.", ""),
+        (26800, "n8n", "Der Dienst hat kurz nicht geantwortet und wurde neu gestartet.", ""),
+        (41000, "Hermes ist fertig", "Drei Angebote für einen Bildschirm verglichen, die Liste liegt im Vault.", ""),
+        (55200, "JARVIS", "Erinnerung: Wäsche aufhängen.", ""),
+        (70500, "Speicher", "Die Platte ist zu 74 % voll. Frei sind noch 24 GB.", "")]
+
+
 def daten():
     t = jetzt(); r = random.Random(7); kurve = []
     for i in range(240):
@@ -22,12 +71,12 @@ def daten():
     b = [ok("jarvis", "JARVIS", "läuft"), ok("server", "Server", "läuft seit 5 Tagen"), ok("backups", "Backups", "heute 03:45"), ok("internet", "Internet", "stabil"),
          ok("pc", "Gaming-PC", f"an seit {int((t - pc[0]) // 3600)} Std." if pc[0] and t - pc[0] > 3600 else "an" if pc[0] else "aus")]
     tag = time.localtime(t); mitternacht = t - tag.tm_hour * 3600 - tag.tm_min * 60 - tag.tm_sec; bald = time.strftime("%H:%M", time.localtime(t + 2700)); ende = time.strftime("%H:%M", time.localtime(t + 6300))
-    brief = f"Guten Morgen.\n\nWetter\nleichter Regen, 4 bis 9 °C\n\nHeute\n• {bald}-{ende} Training [Privat]\n• 23:00-23:30 Müll rausstellen\n\nMorgen\n• 08:00-09:00 Zahnarzt\n\nMails (3 ungelesen, letzte 2 Tage)\n• Beispiel: Hallo\n\nNews Schweiz\n• Beispielschlagzeile\n\nSystem\nalles in Ordnung"
+    brief = BRIEF.format(tag=time.strftime("%d.%m.%Y", tag), ab=bald, bis=ende)
     return {"t": int(t), "stufe": "ok", "satz": "Alles läuft", "bereiche": b, "an_h": 121, "cpu": 18, "temp": 53, "ram_gb": 9.4, "ram_total": 31.2, "ram": 30, "frei": 24, "disk": 74, "disk_alt": 69, "backup": int(mitternacht + 86400 + 13500),
             "vms": {k: "running" if v else "stopped" for k, v in an.items()}, "pc": bool(pc[0]), "kurve": kurve,
             "wetter": {"temp": 6.3, "code": 3, "wolken": 90, "tage": [[4, 9, 61], [0, 8, 3]], "regen": [[int(t // 3600 * 3600 + 3600 * i), .6 if 3 <= i < 6 else 0, 70 if 3 <= i < 6 else 5] for i in range(18)]},
             "brief": {"id": "b", "t": int(mitternacht + min(25200, t - mitternacht)), "titel": "Briefing", "text": brief, "link": ""},
-            "meld": [{"id": "1", "t": int(t - 1500), "titel": "JARVIS", "text": "Der Gaming-PC läuft seit 2 Stunden. Soll er aus, Sir?", "link": ""}, {"id": "2", "t": int(t - 9000), "titel": "Backup", "text": "Backup fertig, alles in Ordnung.", "link": ""}]}
+            "meld": [{"id": str(i), "t": int(t - vor), "titel": titel, "text": text, "link": link} for i, (vor, titel, text, link) in enumerate(MELD)]}
 
 
 class S(BaseHTTPRequestHandler):

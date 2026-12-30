@@ -28,7 +28,7 @@ Without options it only reads and asks the AI one question. Without an AI that s
 | What | Result |
 |---|---|
 | Interface | 52 of 52 passed, in Chromium and WebKit |
-| Live preview | 30 of 30 passed, in Chromium and WebKit (`python3 tests/vorschau.py`) |
+| Live preview | 34 of 34 passed, in Chromium and WebKit (`python3 tests/vorschau.py`) |
 | This repo as a whole | Both programs started together, with a simulated Proxmox and Tailscale: access protection, readings, switching and the limit of two VMs work |
 | My own version | Runs on my server: VMs, console, PC on and off, AI and iPhone are tested for real there |
 

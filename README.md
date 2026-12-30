@@ -62,7 +62,7 @@ Fürs Handy gibt es eine eigene Ansicht mit Leiste unten. Der Browser wählt sel
 
 ## Ausprobieren
 
-Am schnellsten geht es in der [Live-Vorschau](https://a555ferrari.github.io/homelab-dashboard-showcase/). Die Schalter und Funke gehen dort auch, nur steht kein Server dahinter.
+Am schnellsten geht es in der [Live-Vorschau](https://a555ferrari.github.io/homelab-dashboard-showcase/). Die Schalter und Funke gehen dort auch, nur steht kein Server dahinter. Die Karten führen zur passenden Demo oder zum Repo, wo ich den Dienst beschreibe.
 
 Auf dem eigenen Computer braucht es nur Python. Die Daten sind erfunden.
 

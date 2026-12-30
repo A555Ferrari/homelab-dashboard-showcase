@@ -28,7 +28,10 @@ with sync_playwright() as pw:
             p.evaluate("schalte('x',{url:'/vm/102/start'},true)"); p.wait_for_timeout(700); ok(n + "dritte VM abgelehnt", "schon zwei" in p.inner_text("#meldung"))
             if art == "Handy": p.click('#reiter [data-r="funke"]')
             else:
-                p.click("#raster a >> nth=0"); p.wait_for_timeout(200); ok(n + "Karte öffnet nichts Kaputtes", "Vorschau" in p.inner_text("#meldung") and len(c.pages) == 1); p.click("#boot")
+                with c.expect_page() as neu: p.click("#raster a >> nth=0")
+                ok(n + "Karte öffnet die Demo in neuem Tab", "jarvis-showcase/demo" in neu.value.url or "chrome-error" in neu.value.url, neu.value.url); neu.value.close()
+                ok(n + "alle Ziele echt", all(u.startswith(("https://github.com/", "https://a555ferrari.github.io/")) for u in p.eval_on_selector_all("a[target=_blank]", "l=>l.map(a=>a.href)")))
+                p.click("#heute .mehr"); ok(n + "Briefing vollständig", p.locator("#inhalt h3").count() == 7, p.locator("#inhalt h3").all_inner_texts()); p.keyboard.press("Escape"); p.click("#boot")
             for q, soll in (("Was steht an?", "Training"), ("Erzähl einen Witz über Server", "keine KI")):
                 p.fill("#frage input", q); p.press("#frage input", "Enter"); p.wait_for_function("!laufend"); p.wait_for_timeout(150); ok(n + "«" + q + "»", soll in p.locator("#verlauf .er").last.inner_text())
             ok(n + "keine Fehler, nichts Fremdes geladen", not f, f or ""); c.close()
