@@ -6,6 +6,8 @@
 
 ![Das Dashboard am Computer, kurz nach Sonnenuntergang](docs/bilder/computer-abend.png)
 
+**[Live-Vorschau öffnen](https://a555ferrari.github.io/homelab-dashboard-showcase/)**, geht auch am Handy.
+
 *Alle Bilder hier zeigen die echte Oberfläche mit erfundenen Daten.*
 
 ## Warum es das gibt
@@ -60,7 +62,9 @@ Fürs Handy gibt es eine eigene Ansicht mit Leiste unten. Der Browser wählt sel
 
 ## Ausprobieren
 
-Braucht nur Python, keinen Server. Die Daten sind erfunden.
+Am schnellsten geht es in der [Live-Vorschau](https://a555ferrari.github.io/homelab-dashboard-showcase/). Die Schalter und Funke gehen dort auch, nur steht kein Server dahinter.
+
+Auf dem eigenen Computer braucht es nur Python. Die Daten sind erfunden.
 
 ```
 git clone https://github.com/A555Ferrari/homelab-dashboard-showcase
@@ -85,9 +89,13 @@ Gedacht ist es für einen Proxmox-Server mit Tailscale. Die Messwerte liefert ei
 | **[Sicherheit](docs/sicherheit.md)** | Wer rein darf und was offen bleibt |
 | **[Testen](docs/testen.md)** | Was geprüft ist und was nicht |
 
-## Wie es so geworden ist
+## Wie es geworden ist
 
-Vor dem jetzigen Aussehen gab es drei Runden mit 21 Entwürfen. Cockpits, Pixelgrafik und reine Textseiten sind rausgeflogen. Geblieben ist eine Mischung aus zweien: der See mit dem echten Wetter und die Schalter direkt daneben.
+Ich bin super zufrieden damit. Es ist genau auf meine Sachen zugeschnitten, und trotzdem kann ich fast alles anpassen: Kommt ein neuer Dienst oder eine VM dazu, trage ich das in einer Datei ein, und die Karte ist da.
+
+Mit Funke habe ich jetzt ein durchgehendes Interface für das ganze System. Für die meisten kleinen Aufgaben muss ich das Dashboard nicht einmal verlassen: den PC einschalten, eine VM starten und ihren Bildschirm öffnen, schauen was heute ansteht oder kurz etwas fragen.
+
+Bis dahin gab es drei Runden mit 21 Entwürfen. Cockpits, Pixelgrafik und reine Textseiten sind rausgeflogen. Geblieben ist eine Mischung aus zweien: der See mit dem echten Wetter und die Schalter direkt daneben.
 
 ## Was drinsteckt
 

@@ -6,6 +6,8 @@
 
 ![The dashboard on a computer, just after sunset](docs/bilder/computer-abend.png)
 
+**[Open the live preview](https://a555ferrari.github.io/homelab-dashboard-showcase/)**, it works on a phone too.
+
 *Every picture here shows the real interface with made-up data. The interface itself is in German.*
 
 ## Why it exists
@@ -60,7 +62,9 @@ Phones get their own layout with a bar at the bottom. The browser picks it by it
 
 ## Try it
 
-You only need Python, no server. The data is made up.
+The quickest way is the [live preview](https://a555ferrari.github.io/homelab-dashboard-showcase/). The switches and Funke work there too, there is just no server behind them.
+
+On your own computer you only need Python. The data is made up.
 
 ```
 git clone https://github.com/A555Ferrari/homelab-dashboard-showcase
@@ -85,9 +89,13 @@ It is meant for a Proxmox server with Tailscale. A small program that supplies t
 | **[Security](docs/sicherheit.en.md)** | Who gets in and what stays open |
 | **[Testing](docs/testen.en.md)** | What has been checked and what hasn't |
 
-## How it got this look
+## How it turned out
 
-Before this design there were three rounds with 21 drafts. Cockpits, pixel art and plain text pages were thrown out. What stayed is a mix of two: the lake with the real weather, and the switches right next to it.
+I'm super happy with it. It is made exactly for my own setup, and I can still customise almost everything: when a new service or VM comes along, I add it to one file and the card is there.
+
+With Funke I now have one interface for the whole system. For most small tasks I don't even have to leave the dashboard: switching the PC on, starting a VM and opening its screen, checking what's on today or asking a quick question.
+
+Getting there took three rounds with 21 drafts. Cockpits, pixel art and plain text pages were thrown out. What stayed is a mix of two: the lake with the real weather, and the switches right next to it.
 
 ## What's inside
 

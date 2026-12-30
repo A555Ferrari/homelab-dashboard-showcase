@@ -5,3 +5,4 @@ server/config.json
 *topic*
 __pycache__/
 .DS_Store
+_site/

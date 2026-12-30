@@ -22,6 +22,7 @@ dashboard.py  ──►  messwerte.py   Messwerte, PC ein/aus, Fragen an die KI
 | `web/index.html` | Fertige Seite, gebaut mit `python3 bauen.py`. Nie von Hand ändern. |
 | `tests/` | Test der Oberfläche und Test am echten Server |
 | `demo.py` | Die Seite mit erfundenen Daten |
+| `vorschau.py` | Baut die Live-Vorschau. Bei jedem Push macht das GitHub selbst. |
 
 ## Warum so
 

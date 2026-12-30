@@ -22,6 +22,7 @@ dashboard.py  ──►  messwerte.py   readings, PC on/off, questions for the A
 | `web/index.html` | Finished page, built with `python3 bauen.py`. Never edit it by hand. |
 | `tests/` | Interface test and test against the real server |
 | `demo.py` | The page with made-up data |
+| `vorschau.py` | Builds the live preview. GitHub does this on every push. |
 
 ## Why it is built this way
 
