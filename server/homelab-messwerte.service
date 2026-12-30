@@ -1,0 +1,18 @@
+[Unit]
+Description=Messwerte für das Homelab-Dashboard
+After=network.target
+
+[Service]
+ExecStart=/opt/homelab-dashboard/venv/bin/python /opt/homelab-dashboard/server/messwerte.py
+DynamicUser=yes
+StateDirectory=homelab-messwerte
+Environment=PYTHONDONTWRITEBYTECODE=1
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

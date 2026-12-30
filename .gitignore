@@ -1,0 +1,7 @@
+# Persönliche Angaben und Schlüssel gehören nie ins Repo
+server/config.json
+*.token
+*token*.json
+*topic*
+__pycache__/
+.DS_Store

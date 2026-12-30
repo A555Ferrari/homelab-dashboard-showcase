@@ -1,0 +1,22 @@
+[Unit]
+Description=Homelab-Dashboard mit VM-Konsolen
+After=network.target pveproxy.service tailscaled.service homelab-messwerte.service
+
+[Service]
+ExecStart=/opt/homelab-dashboard/venv/bin/python /opt/homelab-dashboard/server/dashboard.py
+DynamicUser=yes
+LoadCredential=token:/etc/homelab-dashboard/token.json
+LoadCredential=ntfy:/etc/homelab-dashboard/ntfy
+LoadCredential=ca:/etc/pve/pve-root-ca.pem
+StateDirectory=homelab-dashboard
+Environment=PYTHONDONTWRITEBYTECODE=1
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+MemoryMax=400M
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

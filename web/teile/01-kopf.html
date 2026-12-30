@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C2142">
+<title>Home-Server</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Server">
+<link rel="apple-touch-icon" href="/icon.png">
+<script>
+// Handy oder Computer? Entscheidet sich vor dem ersten Bild. Zum Ausprobieren: ?ansicht=handy oder ?ansicht=gross
+(function(){const w=new URLSearchParams(location.search).get('ansicht'),f=()=>{const h=w?w==='handy':(/iPhone|iPod|Android.*Mobile/.test(navigator.userAgent)||innerWidth<=720);document.documentElement.classList.toggle('handy',h)};f();addEventListener('resize',f)})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M23 4l17 9v17L23 41 6 30V13z' fill='%230B1420' stroke='%237FE3F5' stroke-width='3'/%3E%3Cpath d='M14 24q3.5-6 7 0M25 24q3.5-6 7 0' fill='none' stroke='%237FE3F5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 29.12.2026 abends. Der See: Himmel nach Sonnenstand, echtes Wetter, die vorderste Bergkette ist die Temperatur der letzten 24 Stunden.
+   --tief, --glas und --akzent setzt das Skript passend zum Himmel. Gold und Rot nur bei Problemen. */
+@font-face{font-family:Figtree;src:url(/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--tief:#040A17;--glas:rgba(11,28,54,.74);--akzent:#7FE3F5;--weich:rgba(255,255,255,.76);--strich:rgba(255,255,255,.14);--gold:#FFC95C;--rot:#FF7A86;--rand:clamp(20px,4.6vw,68px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--tief);scroll-behavior:smooth}
+body{color:#fff;font:500 17px/1.45 Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+#oben{position:relative;min-height:max(100vh,740px);min-height:max(100svh,740px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#szene{position:absolute;inset:0}
+#szene>svg,#szene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wolken g{animation:zug 140s ease-in-out infinite alternate}#wolken g:nth-child(even){animation-duration:210s;animation-direction:alternate-reverse}
+@keyframes zug{from{transform:translateX(-40px)}to{transform:translateX(70px)}}
+#nebel{position:absolute;inset:0;background:linear-gradient(transparent 12%,rgba(210,220,228,.62) 46%,rgba(210,220,228,.5) 62%,rgba(210,220,228,.12));pointer-events:none}
+#zeiger{position:absolute;left:0;top:0;pointer-events:none}
+#zeiger i{position:absolute;width:9px;height:9px;left:-4.5px;top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+#zeiger span{position:absolute;bottom:14px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:15px;background:var(--tief);padding:5px 11px;border-radius:8px}
+
+#kopf,#werte{text-shadow:0 1px 16px rgba(0,0,0,.3)}
+#kopf{position:relative;display:flex;justify-content:space-between;gap:24px;padding:calc(clamp(18px,4.4vh,44px) + env(safe-area-inset-top,0px)) var(--rand) 0;pointer-events:none}
+#uhr{font-size:clamp(76px,min(9.4vw,17vh),148px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-left:-.03em}
+#satz{font-size:clamp(18px,1.8vw,25px);margin-top:8px;max-width:34ch}
+.warn #satz,.bad #satz{display:inline-block;background:var(--gold);color:#2B1B00;font-weight:600;padding:7px 15px;border-radius:12px;max-width:min(560px,88vw)}.bad #satz{background:var(--rot);color:#2A0006}
+#wetter{text-align:right;padding-top:10px}
+#wetter b{display:block;font-size:clamp(34px,4.3vw,62px);font-weight:600;letter-spacing:-.04em;line-height:1}
+#wetter span{display:block;font-size:clamp(15px,1.45vw,21px);margin-top:8px}
+
+#boot{position:absolute;left:0;top:0;width:92px;height:74px;--f:var(--akzent)}
+#boot svg{width:100%;height:100%;overflow:visible;display:block;animation:wiegen 7s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wiegen{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg) translateY(2px)}}
+.warn #boot{--f:var(--gold)}.bad #boot{--f:var(--rot)}
+#boot .k{fill:var(--tief);stroke:var(--f);stroke-width:1.8;stroke-linejoin:round}#boot .s{fill:none;stroke:var(--f);stroke-width:2.2;stroke-linecap:round}#boot .v{fill:var(--f)}
+#augen{transition:transform .18s ease-out}
+#wort{position:absolute;z-index:2;max-width:min(290px,70vw);background:var(--tief);border:1px solid var(--strich);border-radius:14px 14px 3px 14px;padding:10px 15px;font-size:16px}
+
+#unten{position:relative;padding:0 var(--rand) clamp(18px,3.6vh,40px);pointer-events:none}
+#werte{display:flex;flex-wrap:wrap;gap:8px clamp(26px,3.6vw,54px);margin-bottom:clamp(14px,2.6vh,26px)}
+#werte dd{font-size:clamp(27px,2.65vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#werte div{display:flex;flex-direction:column-reverse}
+#werte dt{font-size:16px;color:var(--weich)}
+#leiste{pointer-events:auto;display:grid;grid-template-columns:1.1fr 1.35fr 1.15fr .8fr;background:var(--glas);border:1px solid var(--strich);border-radius:24px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#leiste section{padding:18px 24px 20px;border-left:1px solid var(--strich);min-width:0;position:relative}#leiste section:first-child{border:0}
+#leiste h2{font-size:15px;font-weight:500;color:var(--weich);margin-bottom:7px;display:flex;justify-content:space-between;gap:10px}
+#leiste p,#leiste li{overflow:hidden;text-overflow:ellipsis}
+.mehr{color:var(--weich);font-size:15px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--strich)}.mehr:hover{color:#fff;text-decoration-color:currentColor}
+#heute li{white-space:nowrap}
+#meld li{display:grid;grid-template-columns:50px 1fr;margin-bottom:5px}#meld time{color:var(--weich);font-variant-numeric:tabular-nums}
+#meld li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#schalter li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;white-space:nowrap}
+#schalter small{font-size:15px;color:var(--weich);margin-left:8px}#schalter small.sicher{color:var(--gold)}
+.sw{flex:none;position:relative;width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.22);transition:background .2s}
+.sw:before{content:"";position:absolute;inset:-7px -10px}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--akzent)}.sw[aria-checked=true]:after{transform:translateX(20px);background:var(--tief)}
+.sw.sicher{background:var(--gold)}.sw:disabled{cursor:default;animation:puls 1.2s ease-in-out infinite alternate}@keyframes puls{to{opacity:.45}}
+#direkt a{display:block;padding:4px 0}#direkt a:hover,#schalter a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.alt #werte,.alt #schalter{opacity:.45}
+
+#apps{padding:clamp(44px,7vh,76px) var(--rand) calc(64px + env(safe-area-inset-bottom,0px))}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;margin-bottom:20px}
+.kopf h2{font-size:34px;font-weight:600;letter-spacing:-.03em}
+#filter{display:flex;gap:4px;margin:0 -12px;max-width:calc(100% + 24px);flex-wrap:wrap}
+#filter button{min-height:44px;padding:0 12px;color:var(--weich);border-radius:10px}
+#filter button[aria-pressed=true]{color:#fff;font-weight:700}#filter button:hover{color:#fff}
+#raster{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:64px;gap:14px;grid-auto-flow:dense}
+#raster li{grid-row:span 2;min-width:0;position:relative}
+#raster .gross{grid-column:span 2;grid-row:span 4}#raster .klein{grid-row:span 1}
+#raster a,#raster .leer{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:16px 20px;background:rgba(255,255,255,.075);border-radius:18px;overflow:hidden;transition:background .15s}
+#raster a:hover{background:rgba(255,255,255,.14)}#raster a:active{background:rgba(255,255,255,.2)}
+#raster svg{width:27px;height:27px;flex:none;fill:none;stroke:var(--akzent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#raster b{display:block;font-weight:600;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#raster small{display:block;font-size:15px;color:var(--weich);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#raster .klein a{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:0 20px;border-radius:16px}
+#raster .klein svg{width:23px;height:23px}#raster .klein b{font-size:17px}#raster .klein span{min-width:0}
+#raster .gross a{padding:28px 30px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 75%)}
+#raster .gross a:hover{background:linear-gradient(150deg,rgba(255,255,255,.27),rgba(255,255,255,.11) 75%)}
+#raster .gross svg{width:66px;height:66px;stroke-width:1.1;margin-left:-14px}
+#raster .gross b{font-size:42px;letter-spacing:-.035em;line-height:1.1}#raster .gross small{font-size:18px;margin-top:6px}
+#raster .aus svg{stroke:var(--weich)}#raster .leer{border:1px dashed var(--strich);background:none}#raster .leer b{color:var(--weich)}
+#raster .stoer small{color:var(--gold)}
+#raster .knopf{position:absolute;top:11px;right:11px;min-height:36px;padding:0 13px;border-radius:12px;font-size:15px;background:rgba(255,255,255,.12)}
+#raster .knopf:hover{background:rgba(255,255,255,.22)}#raster .knopf.sicher{background:var(--gold);color:#2B1B00}#raster .knopf:disabled{opacity:.6;cursor:default}
+#meldung{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:min(460px,90vw);background:#fff;color:#10202E;border-radius:14px;padding:12px 20px;z-index:5}
+
+dialog{margin:auto;width:min(640px,calc(100vw - 32px));max-height:min(80vh,820px);border:1px solid var(--strich);border-radius:24px;background:var(--tief);color:#fff;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#blatt{padding:26px 30px 34px}
+#blatt header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#blatt header h2{font-size:28px;font-weight:600;letter-spacing:-.03em}
+#zu{margin-right:-12px}
+#blatt h3{font-size:18px;font-weight:600;margin:20px 0 5px}#blatt li{margin:6px 0;overflow-wrap:anywhere}#blatt p{overflow-wrap:anywhere}
+#blatt .liste li{display:grid;grid-template-columns:58px 1fr;padding:11px 0;margin:0;border-top:1px solid var(--strich)}#blatt .liste li:first-child{border:0}#blatt time{color:var(--weich)}#blatt .liste a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+
+@media (max-width:1100px){html:not(.handy) #oben{min-height:max(100vh,920px);min-height:max(100svh,920px)}html:not(.handy) #leiste{grid-template-columns:1fr 1fr}html:not(.handy) #leiste section:nth-child(3){border-left:0}html:not(.handy) #leiste section:nth-child(n+3){border-top:1px solid var(--strich)}html:not(.handy) #raster{grid-template-columns:repeat(3,1fr)}html:not(.handy) #raster .gross{grid-column:1/-1;grid-row:span 3}}
+
+/* ---- Funke: Sprechblase und Fenster ---- */
+#wort b{display:block;font-weight:500}#wort .tun{margin-top:9px}
+.tun{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:12px;background:var(--akzent);color:var(--tief);font-weight:600;font-size:16px}
+.tun:hover{filter:brightness(1.08)}.tun.leise{background:rgba(255,255,255,.14);color:#fff}
+#punkt{position:absolute;right:20px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--tief)}
+#panel{position:absolute;right:var(--rand);bottom:clamp(18px,3.6vh,40px);width:min(440px,calc(100vw - 40px));max-height:min(620px,calc(100% - 60px));display:flex;flex-direction:column;background:var(--tief);border:1px solid var(--strich);border-radius:24px;box-shadow:0 18px 60px rgba(0,0,0,.45);z-index:4}
+#panel header{display:flex;align-items:center;gap:12px;padding:14px 12px 10px 20px}#panel header svg{width:34px;height:38px;overflow:visible;flex:none}#panel header h2{font-size:22px;font-weight:600;letter-spacing:-.02em;flex:1}
+#panel .k{fill:var(--tief);stroke:var(--akzent);stroke-width:2.2;stroke-linejoin:round}#panel .s{fill:none;stroke:var(--akzent);stroke-width:2.6;stroke-linecap:round}#panel .v{fill:var(--akzent)}
+.zu{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}.zu:hover{background:rgba(255,255,255,.12)}
+#verlauf{overflow-y:auto;padding:2px 20px 8px;flex:1;overscroll-behavior:contain}
+#verlauf .rat{padding:11px 0;border-top:1px solid var(--strich);display:flex;gap:14px;align-items:center;justify-content:space-between}#verlauf .rat:first-child{border:0}#verlauf .rat .tun{flex:none}
+#verlauf .ich{margin:14px 0 8px auto;width:fit-content;max-width:85%;background:rgba(255,255,255,.14);border-radius:16px 16px 4px 16px;padding:8px 14px}
+#verlauf .er{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}#verlauf .er .tun{margin-top:9px;margin-right:8px}#verlauf .denkt{color:var(--weich)}
+#ideen,#frage,#panel header{flex:none}
+#ideen{display:flex;gap:8px;padding:8px 20px 4px;overflow-x:auto;scrollbar-width:none}#ideen::-webkit-scrollbar{display:none}#ideen button{flex:none;min-height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1);font-size:16px;white-space:nowrap}#ideen button:hover{background:rgba(255,255,255,.18)}
+#frage{display:flex;gap:8px;padding:10px 14px 14px}#frage input{flex:1;min-width:0;font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid transparent;border-radius:14px;padding:0 15px;height:46px}#frage input::placeholder{color:var(--weich)}#frage input:focus{outline:none;border-color:var(--akzent)}#frage button{width:46px;height:46px;border-radius:14px;background:var(--akzent);color:var(--tief);display:grid;place-items:center;flex:none}
+#reiter{display:none}
+
+/* ---- Handy: eigene Ansicht mit Leiste unten, das Bild bleibt stehen ---- */
+.handy{--rand:20px;--leiste:calc(62px + env(safe-area-inset-bottom,0px))}
+.handy{background:var(--himmel,#070C14)}
+.handy body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+.handy #oben{position:absolute;inset:0;min-height:0;padding-bottom:var(--leiste)}
+.handy #kopf{display:block;padding-top:calc(clamp(14px,3.6vh,34px) + env(safe-area-inset-top,0px))}
+.handy #uhr{font-size:clamp(72px,24vw,108px)}.handy #satz{font-size:19px;margin-top:4px}
+.handy #wetter{text-align:left;padding-top:4px}.handy #wetter b{display:inline;font-size:19px;letter-spacing:-.01em}.handy #wetter span{display:inline;margin:0 0 0 7px;font-size:17px}
+.handy #unten{padding-bottom:14px}
+.handy #werte{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 10px;margin-bottom:14px}.handy #werte dd{font-size:clamp(20px,6vw,25px)}.handy #werte dt{font-size:14px;white-space:nowrap}.handy #werte .lang{display:none}
+.handy #leiste{display:block;border-radius:22px}.handy #leiste section{border:0;padding:13px 18px 14px}.handy #leiste section+section{border-top:1px solid var(--strich)}
+.handy #leiste h2{margin-bottom:3px;font-size:15px}.handy #heute li:nth-child(n+3){display:none}.handy #meld li:nth-child(n+2){display:none}.handy #meld li{margin:0}
+.handy #heute .mehr,.handy #meld .mehr{position:absolute;inset:0;color:transparent;text-decoration:none;width:100%;border-radius:22px}
+.handy #direkt{display:none!important}.handy #apps{display:none}
+.handy [data-reiter=start] #schalter{display:none}
+.handy [data-reiter=schalter] :is(#kopf,#werte,#heute,#meld,#boot,#wort){display:none!important}
+.handy [data-reiter=schalter] #oben{display:block}.handy [data-reiter=schalter] #unten{position:absolute;inset:0 0 var(--leiste);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;pointer-events:auto}
+.handy [data-reiter=schalter] #leiste{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.handy #leiste #schalter{padding:0;border:0}.handy #leiste #schalter h2{font-size:36px;font-weight:600;letter-spacing:-.035em;color:#fff;margin-bottom:14px}
+.handy #schalter li{min-height:82px;padding:12px 20px;line-height:1.35;background:var(--glas);border:1px solid var(--strich);border-radius:20px;margin-bottom:12px;font-size:21px;font-weight:600}.handy #schalter small{display:block;margin:0;font-size:16px;font-weight:500}
+.handy #schalter .konsole{display:inline-block;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+.handy .sw{width:66px;height:40px;border-radius:20px}.handy .sw:after{width:32px;height:32px;left:4px;top:4px}.handy .sw[aria-checked=true]:after{transform:translateX(26px)}
+.handy [data-reiter=apps] #oben>*:not(#szene){display:none}.handy [data-reiter=apps] :is(#boot,#wort){display:none}
+.handy [data-reiter=apps] #apps{display:block;position:absolute;inset:0 0 var(--leiste);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px}
+.handy [data-reiter=schalter] #szene:after,.handy [data-reiter=apps] #szene:after{content:"";position:absolute;inset:0;background:var(--tief);opacity:.55}
+.handy .kopf{margin-bottom:14px}.handy .kopf h2{font-size:36px}.handy .kopf #filter{display:none}
+.handy #raster{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;gap:18px 2px}.handy #raster .gross{margin:0 0 2px}.handy #raster li,.handy #raster .klein{grid-row:auto}.handy #raster .gross{grid-column:1/-1;grid-row:auto}
+.handy #raster li:not(.gross) :is(a,.leer){background:none;border:0;padding:0;align-items:center;justify-content:flex-start;flex-direction:column;gap:7px;border-radius:12px;overflow:visible}
+.handy #raster li:not(.gross) svg{width:62px;height:62px;padding:16px;background:var(--glas);border:1px solid var(--strich);border-radius:17px}.handy #raster li:not(.gross) span{max-width:100%;text-align:center}.handy #raster li:not(.gross) b{font-size:13px;font-weight:500;letter-spacing:-.015em}.handy #raster li:not(.gross) small{display:none}.handy #raster .aus,.handy #raster .leer{opacity:.6}.handy #raster .stoer svg{border-color:var(--gold);stroke:var(--gold)}
+.handy #raster .gross a{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 20px;background:var(--glas);border:1px solid var(--strich)}.handy #raster .gross svg{width:44px;height:44px;margin:0;stroke-width:1.4}.handy #raster .gross b{font-size:25px}.handy #raster .gross small{font-size:16px;margin:0}
+.handy #raster .knopf{display:none}
+.handy #reiter{position:absolute;left:0;right:0;bottom:0;height:var(--leiste);padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(4,1fr);background:var(--tief);border-top:1px solid var(--strich);z-index:3}
+#reiter button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--weich);position:relative}#reiter svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#reiter [aria-current=page]{color:var(--akzent)}#reiter .neu:after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.handy #panel{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:calc(100% - 40px - env(safe-area-inset-top,0px));border-radius:26px 26px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}.handy #ideen button,.handy .tun{min-height:44px}
+.handy #punkt{display:none}.handy #wort{left:20px;right:20px!important;max-width:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:16px 16px 4px 16px}.handy #wort[hidden]{display:none}.handy #wort .tun{margin:0;flex:none}.handy #boot{width:84px;height:68px}
+.handy #meldung{bottom:calc(var(--leiste) + 14px)}.handy #blatt{padding:18px 20px 28px}
+@media (max-height:480px){.handy #kopf{display:flex}.handy #uhr{font-size:62px}.handy #wetter{text-align:right}.handy #meld{display:none}.handy #leiste section{padding:9px 18px}}
+@media (max-height:600px){.handy #heute li:nth-child(n+2){display:none}.handy #meld li span{-webkit-line-clamp:1}.handy #leiste section{padding:10px 18px 11px}.handy #satz,.handy #wetter{font-size:17px}.handy #uhr{font-size:70px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#augen,.sw,.sw:after{transition:none}#wolken g,#boot svg,.sw:disabled{animation:none}}
+</style>
+</head>
+<body data-reiter="start">
+<div id="oben">
+  <div id="szene"><svg id="himmel" aria-hidden="true"></svg><svg id="wolken" aria-hidden="true"></svg><svg id="land" role="img" aria-label="Temperatur des Servers in den letzten 24 Stunden als Bergkette"></svg><div id="nebel" hidden></div><canvas id="regen" aria-hidden="true" hidden></canvas><div id="zeiger" hidden><i></i><span></span></div>
+    <button id="boot" type="button" aria-label="Funke öffnen" hidden><svg viewBox="0 0 92 74" aria-hidden="true"><g transform="translate(23 4)"><line x1="23" y1="13" x2="23" y2="5" class="s" style="stroke-width:1.5"/><circle class="v" cx="23" cy="4" r="3"/><path class="k" d="M23 12l17 9v17l-17 10L6 38V21z"/><g id="augen"></g></g><path class="k" d="M2 46Q46 84 90 46L82 45Q46 52 10 45Z"/></svg><i id="punkt" hidden></i></button>
+    <div id="wort" aria-live="polite" hidden></div></div>
+    <header id="kopf"><div role="status"><h1 id="uhr">&nbsp;</h1><p id="satz">Einen Moment</p></div><div id="wetter"><b></b><span></span></div></header>
+      <div id="unten">
+    <dl id="werte"></dl>
+    <div id="leiste">
+      <section id="heute"><h2>Heute</h2><ul></ul><button type="button" class="mehr" data-blatt="brief">Briefing lesen</button></section>
+      <section id="meld"><h2>Meldungen</h2><ul></ul><button type="button" class="mehr" data-blatt="meld">Alle ansehen</button></section>
+      <section id="schalter"><h2>Schalter</h2><ul></ul></section>
+      <section id="direkt"><h2>Öffnen</h2><ul></ul></section>
+    </div>
+  </div>
+</div>
+
+<main id="apps">
+  <div class="kopf"><h2>Applications</h2>
+    <div id="filter" role="group" aria-label="Applications filtern"><button type="button" data-f="">Alle</button><button type="button" data-f="jarvis">JARVIS</button><button type="button" data-f="infra">Infrastruktur</button><button type="button" data-f="vm">VMs</button></div>
+  </div>
+  <ul id="raster"></ul>
+</main>
+<nav id="reiter" aria-label="Ansicht"><button type="button" data-r="start" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2.500 17.500l6-9 4 5.500 3-4 6 7.500M2.500 21h19"/></svg>Start</button><button type="button" data-r="schalter"><svg viewBox="0 0 24 24"><rect x="2.500" y="6.500" width="19" height="11" rx="5.500"/><circle cx="16" cy="12" r="2.800"/></svg>Schalter</button><button type="button" data-r="apps"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></svg>Apps</button><button type="button" data-r="funke"><svg viewBox="0 0 46 52" style="stroke-width:3.400"><path d="M23 12l17 9v17l-17 10L6 38V21zM23 12V5M17.500 26v7M28.500 26v7"/></svg>Funke</button></nav>
+<section id="panel" role="dialog" aria-label="Funke" hidden><header><svg viewBox="0 0 46 52" aria-hidden="true"><line x1="23" y1="13" x2="23" y2="5" class="s"/><circle class="v" cx="23" cy="4" r="3"/><path class="k" d="M23 12l17 9v17l-17 10L6 38V21z"/><path class="s" d="M14 31q3.500-6 7 0M25 31q3.500-6 7 0"/></svg><h2>Funke</h2><button class="zu" type="button" id="panelzu" aria-label="Schliessen"><svg style="width:20px;height:20px" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></button></header>
+<div id="verlauf" aria-live="polite"></div><div id="ideen"></div>
+<form id="frage" autocomplete="off"><input name="f" aria-label="Frage an Funke" placeholder="Frag mich etwas" maxlength="600" enterkeyhint="send"><button aria-label="Senden"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V3M4 9l6-6 6 6"/></svg></button></form></section>
+<p id="meldung" role="status" hidden></p>
+<dialog id="dialog" aria-labelledby="titel"><div id="blatt"><header><h2 id="titel"></h2><button id="zu" class="zu" type="button" aria-label="Schliessen"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></button></header><div id="inhalt"></div></div></dialog>
+
+<script>
+'use strict';

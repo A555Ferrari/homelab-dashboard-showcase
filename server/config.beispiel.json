@@ -1,0 +1,51 @@
+{
+ "node": "mein-server",
+ "adresse": "https://SERVER.TAILNET.ts.net:8447",
+ "ort": {
+  "name": "Bern",
+  "breite": 46.948,
+  "laenge": 7.4474,
+  "zeitzone": "Europe/Zurich"
+ },
+ "quelle": "http://127.0.0.1:11435",
+ "ntfy": "http://127.0.0.1:8180",
+ "briefing_titel": "Morgen-Briefing",
+ "proxmox": "127.0.0.1:8006",
+ "proxmox_link": "https://SERVER-IP:8006/",
+ "vms_gleichzeitig": 2,
+ "messen": {
+  "dienste": [
+   "docker",
+   "tailscaled"
+  ],
+  "backup_timer": "",
+  "pc": {
+   "ip": "192.168.1.20",
+   "port": 22,
+   "mac": "AA:BB:CC:DD:EE:FF",
+   "aus": []
+  },
+  "ki": {
+   "adresse": "http://127.0.0.1:11434",
+   "modell": ""
+  }
+ },
+ "apps": [
+  {"n": "JARVIS Voice", "d": "Chat und Sprache", "g": "jarvis", "i": "mikro", "u": "https://SERVER.TAILNET.ts.net/jarvis-voice.html", "k": "gross", "direkt": 1, "w": ["voice", "jarvis"]},
+  {"n": "Monitoring", "d": "Alle Bereiche und Verlauf", "g": "jarvis", "i": "kurve", "u": "https://SERVER.TAILNET.ts.net:8443/monitor", "direkt": 3},
+  {"n": "PC-Steuerung", "d": "Gaming-PC ein und aus", "g": "jarvis", "i": "strom", "u": "https://SERVER.TAILNET.ts.net/", "pc": 1},
+  {"n": "Hermes", "d": "Dashboard vom Arbeitsagenten", "g": "jarvis", "i": "fluegel", "u": "http://SERVER-IP:9119/", "direkt": 2},
+  {"n": "Proxmox", "d": "VMs starten und verwalten", "g": "infra", "i": "stapel", "u": "https://SERVER-IP:8006/"},
+  {"n": "Vaultwarden", "d": "Passwörter", "g": "infra", "i": "schluessel", "u": "https://SERVER.TAILNET.ts.net:8446/"},
+  {"n": "Kali", "d": "Konsole", "g": "vm", "i": "drache", "vm": 101, "frist": 60},
+  {"n": "Übungs-VM", "d": "Konsole", "g": "vm", "i": "ziel", "vm": 102, "w": ["übungs"], "die": 1},
+  {"n": "Windows", "d": "Konsole", "g": "vm", "i": "fenster", "vm": 103, "frist": 180},
+  {"n": "Open WebUI", "d": "Chat im Browser", "g": "jarvis", "i": "blase", "u": "http://SERVER-IP:3000/", "k": "klein"},
+  {"n": "n8n", "d": "Abläufe", "g": "infra", "i": "knoten", "u": "http://SERVER-IP:5678/", "k": "klein"},
+  {"n": "Pi-hole", "d": "Werbeblocker", "g": "infra", "i": "schild", "u": "http://SERVER-IP:8081/admin/", "k": "klein"},
+  {"n": "SearXNG", "d": "Websuche", "g": "infra", "i": "lupe", "u": "http://SERVER-IP:8888/", "k": "klein"},
+  {"n": "ntfy", "d": "Push-Meldungen", "g": "infra", "i": "glocke", "u": "https://SERVER.TAILNET.ts.net:8444/", "k": "klein"},
+  {"n": "Vault", "d": "Obsidian-Dateien", "g": "infra", "i": "buch", "u": "http://SERVER-IP:5005/", "k": "klein"},
+  {"n": "Android", "d": "LEGO-Server", "g": "infra", "i": "handy", "u": "http://SERVER-IP:8000/", "k": "klein"}
+ ]
+}
