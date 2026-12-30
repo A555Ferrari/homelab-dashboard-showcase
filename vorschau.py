@@ -9,7 +9,7 @@ ICH = "https://github.com/A555Ferrari/"
 # Wohin die Karten in der Vorschau führen: zu einer Demo, wenn es eine gibt, sonst dorthin, wo es beschrieben ist
 ZIEL = {
     "JARVIS Voice": "https://a555ferrari.github.io/jarvis-showcase/demo/",
-    "Monitoring": ICH + "jarvis-showcase#so-sieht-es-aus",
+    "Monitoring": "https://a555ferrari.github.io/jarvis-showcase/demo/monitoring.html",
     "PC-Steuerung": ICH + "jarvis-showcase#meine-lösung",
     "Hermes": ICH + "homelab/blob/main/docs/wissensbasis.md#wer-macht-was",
     "Proxmox": ICH + "homelab#hardware",
